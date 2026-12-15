@@ -50,7 +50,7 @@ export default function Footer() {
                   className="w-11 h-11 rounded-full border border-cream/25 flex items-center justify-center text-lg hover:bg-marigold hover:text-ink hover:border-marigold transition-colors"><I /></motion.a>
               ))}
             </div>
-            <a href={social.youtube} target="_blank" rel="noreferrer" className="inline-block text-sm text-marigold underline underline-offset-4 mb-3">Youtube Channel</a>
+
             {/* CTA channel uploads (playlist id = channel id with UC→UU); lazy so it never slows first paint */}
             <div className="relative w-full max-w-[300px] aspect-video rounded-2xl overflow-hidden border border-cream/15 bg-ink-2 mb-8">
               <iframe title="CTA Ohio YouTube channel – latest uploads" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUMLZaWJoDZ2j96JUZMjyxaQ"
