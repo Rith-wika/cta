@@ -117,7 +117,7 @@ export default function Header({ onSubscribe }) {
 
       {/* the ONE navbar – floating glass pill: logo · menu · skyline */}
       <header className="sticky top-3 z-50 px-3 pt-3">
-        <div className={`max-w-[1360px] mx-auto rounded-[2rem] lg:rounded-full border backdrop-blur-xl transition-all duration-300 ${scrolled ? 'bg-white/90 border-ink/10 shadow-[0_12px_40px_-12px_rgba(28,24,48,0.35)]' : 'bg-white/90 border-white/60 shadow-[0_4px_24px_-10px_rgba(28,24,48,0.2)]'}`}>
+        <div className={`max-w-[1360px] mx-auto rounded-[2rem] lg:rounded-full border backdrop-blur-xl transition-all duration-300 ${scrolled ? 'bg-white border-ink/10 shadow-[0_12px_40px_-12px_rgba(28,24,48,0.35)]' : 'bg-white/90 border-white/60 shadow-[0_4px_24px_-10px_rgba(28,24,48,0.2)]'}`}>
           <div className={`flex items-center justify-between gap-3 px-3 sm:px-4 lg:px-6 transition-all duration-300 ${scrolled ? 'h-[62px]' : 'h-[76px]'}`}>
             <Link to="/" aria-label="Columbus Telangana Association – home" className="min-w-0 shrink">
               <img src="/img/Round-CTA-Logo5.png" alt="Columbus Telangana Association" className={`mix-blend-multiply w-auto max-w-full transition-all duration-300 ${scrolled ? 'h-[32px] min-[400px]:h-[38px] sm:h-[40px]' : 'h-[34px] min-[400px]:h-[42px] sm:h-[50px] xl:h-[54px] min-[1500px]:h-[60px]'}`} />

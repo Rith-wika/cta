@@ -50,7 +50,12 @@ export default function Footer() {
                   className="w-11 h-11 rounded-full border border-cream/25 flex items-center justify-center text-lg hover:bg-marigold hover:text-ink hover:border-marigold transition-colors"><I /></motion.a>
               ))}
             </div>
-            <a href={social.youtube} target="_blank" rel="noreferrer" className="inline-block text-sm text-marigold underline underline-offset-4 mb-6">Youtube Channel</a>
+            <a href={social.youtube} target="_blank" rel="noreferrer" className="inline-block text-sm text-marigold underline underline-offset-4 mb-3">Youtube Channel</a>
+            {/* CTA channel uploads (playlist id = channel id with UC→UU); lazy so it never slows first paint */}
+            <div className="relative w-full max-w-[300px] aspect-video rounded-2xl overflow-hidden border border-cream/15 bg-ink-2 mb-8">
+              <iframe title="CTA Ohio YouTube channel – latest uploads" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUMLZaWJoDZ2j96JUZMjyxaQ"
+                loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen className="absolute inset-0 w-full h-full border-0" />
+            </div>
             <h4 className="text-cream font-bold uppercase tracking-widest text-xs mb-3">Download Apps</h4>
             <div className="flex flex-col gap-3 items-start">
               <a target="_blank" rel="noreferrer" href="https://play.google.com/store/apps/developer?id=CTAOHIO"><img src="/img/google-play.png" width="140" height="42" alt="Get it on Google Play" className="rounded-lg hover:-translate-y-1 transition-transform" /></a>
