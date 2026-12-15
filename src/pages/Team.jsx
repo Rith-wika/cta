@@ -10,7 +10,7 @@ function Arch({ m }) {
     <Item>
       <motion.div whileHover={{ y: -8 }} className="group text-center">
         <div className="relative aspect-[4/5] rounded-t-full overflow-hidden bg-sand">
-          <img src={m.img} alt={m.name} loading="lazy" className={`w-full h-full ${placeholder(m.img) ? 'object-contain p-10 opacity-70' : 'object-cover'} group-hover:scale-110 transition-transform duration-1000`} />
+          <img src={m.img} alt={m.name} loading="lazy" className={`w-full h-full ${placeholder(m.img) ? 'object-contain p-10 opacity-70' : 'object-cover object-top'} origin-top group-hover:scale-105 transition-transform duration-1000`} />
           <div className="absolute inset-0 rounded-t-full ring-[8px] ring-inset ring-cream/30 group-hover:ring-marigold/60 transition-all duration-500" />
         </div>
         <h6 className="font-display text-lg font-semibold mt-4 leading-tight">{m.name}</h6>
@@ -69,7 +69,7 @@ export function PastPresidents() {
                 className={`relative pl-11 sm:pl-14 md:pl-0 md:w-1/2 -mt-0 mb-6 md:mb-[-20px] ${right ? 'md:ml-auto md:pl-12' : 'md:pr-12 md:text-right'}`}>
                 <span className={`absolute top-6 left-[14px] md:left-auto ${right ? 'md:-left-[7px]' : 'md:-right-[7px]'} w-3.5 h-3.5 rounded-full bg-marigold ring-4 ring-cream`} />
                 <div className={`group flex items-center gap-3 sm:gap-5 bg-white rounded-3xl p-3 sm:p-4 border border-ink/10 hover:shadow-xl hover:-translate-y-1 transition ${right ? '' : 'md:flex-row-reverse'}`}>
-                  <img src={m.img} alt={m.name} loading="lazy" className="w-20 h-24 sm:w-24 sm:h-28 rounded-t-full object-cover shrink-0" />
+                  <img src={m.img} alt={m.name} loading="lazy" className="w-20 h-24 sm:w-24 sm:h-28 rounded-t-full object-cover object-top shrink-0" />
                   <div className="min-w-0">
                     <div className="font-display text-3xl sm:text-4xl font-semibold text-vermilion leading-none">{year}</div>
                     <h3 className="font-display text-lg sm:text-xl font-semibold mt-2 break-words">{m.name}</h3>

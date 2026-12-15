@@ -53,8 +53,8 @@ export default function Footer() {
             <a href={social.youtube} target="_blank" rel="noreferrer" className="inline-block text-sm text-marigold underline underline-offset-4 mb-6">Youtube Channel</a>
             <h4 className="text-cream font-bold uppercase tracking-widest text-xs mb-3">Download Apps</h4>
             <div className="flex flex-col gap-3 items-start">
-              <a target="_blank" rel="noreferrer" href="https://play.google.com/store/apps/developer?id=CTAOHIO"><img src="/img/google-play.png" width="140" alt="Get it on Google Play" className="hover:-translate-y-1 transition-transform" /></a>
-              <a target="_blank" rel="noreferrer" href="https://itunes.apple.com/us/app/cta-ohio/id1462551792"><img src="/img/App-Store.png" width="140" alt="Download on the App Store" className="hover:-translate-y-1 transition-transform" /></a>
+              <a target="_blank" rel="noreferrer" href="https://play.google.com/store/apps/developer?id=CTAOHIO"><img src="/img/google-play.png" width="140" height="42" alt="Get it on Google Play" className="rounded-lg hover:-translate-y-1 transition-transform" /></a>
+              <a target="_blank" rel="noreferrer" href="https://itunes.apple.com/us/app/cta-ohio/id1462551792"><img src="/img/App-Store.png" width="140" height="42" alt="Download on the App Store" className="rounded-lg hover:-translate-y-1 transition-transform" /></a>
             </div>
           </div>
         </div>

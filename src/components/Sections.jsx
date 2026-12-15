@@ -111,7 +111,7 @@ export function PresidentsSection() {
             <Item key={p.name} className={k === 1 ? 'mt-12 sm:mt-20' : ''}>
               <motion.figure whileHover={{ y: -10 }} className="group">
                 <div className="relative aspect-[3/4] rounded-t-full overflow-hidden bg-sand">
-                  <img src={p.img} alt={p.alt || p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1200ms]" />
+                  <img src={p.img} alt={p.alt || p.name} className="w-full h-full object-cover object-top group-hover:scale-105 origin-top transition-transform duration-[1200ms]" />
                   <div className="absolute inset-0 rounded-t-full ring-[10px] ring-inset ring-cream/30" />
                 </div>
                 <figcaption className="mt-5 text-center">

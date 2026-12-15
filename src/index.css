@@ -46,3 +46,5 @@ body { background: var(--color-cream); color: var(--color-ink); font-family: var
 
 :focus-visible { outline: 3px solid var(--color-marigold); outline-offset: 3px; border-radius: 6px; }
 button, a { -webkit-tap-highlight-color: transparent; }
+/* main receives programmatic focus on navigation; it should never draw a ring */
+main:focus, main:focus-visible { outline: none; }
