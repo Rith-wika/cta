@@ -101,7 +101,7 @@ export function PresidentsSection() {
   return (
     <section className="py-24 max-sm:py-16">
       <div className="max-w-[1360px] mx-auto px-5 grid lg:grid-cols-[1fr_1.3fr] gap-14 items-center">
-        <Reveal x={-30} y={0}>
+        <Reveal>
           <Heading kicker="Leadership">Presidents</Heading>
           <p className="mt-6 text-lg text-muted max-w-[420px]">The people steering Columbus Telangana Association today.</p>
           <div className="mt-8"><Btn as={Link} to="/executive-committee" variant="ghost">Meet the committee</Btn></div>
@@ -181,7 +181,7 @@ export function VideoSection() {
         <motion.div style={{ y, backgroundImage: 'url(/img/1.jpg)' }} className="absolute -inset-y-[14%] inset-x-0 bg-cover bg-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/30" />
         <div className="relative grid md:grid-cols-[1.4fr_1fr] gap-10 items-center w-full px-8 sm:px-16 py-16">
-          <Reveal x={-30} y={0}>
+          <Reveal>
             <Kicker light>Telanganam 2018</Kicker>
             <h2 className="font-display font-semibold text-5xl sm:text-7xl text-cream mt-4 leading-none">Telanganam</h2>
             <p className="mt-5 text-cream/80 tracking-[0.18em] uppercase text-sm max-w-[460px] leading-7">COLUMBUS TELANGANA ASSOCIATION BATHUKAMMA SAMBARALU</p>

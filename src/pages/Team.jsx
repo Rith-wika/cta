@@ -65,7 +65,7 @@ export function PastPresidents() {
             const year = m.year
             const right = i % 2 === 0
             return (
-              <motion.div key={i} initial={{ opacity: 0, x: right ? 50 : -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7 }}
+              <motion.div key={i} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7 }}
                 className={`relative pl-11 sm:pl-14 md:pl-0 md:w-1/2 -mt-0 mb-6 md:mb-[-20px] ${right ? 'md:ml-auto md:pl-12' : 'md:pr-12 md:text-right'}`}>
                 <span className={`absolute top-6 left-[14px] md:left-auto ${right ? 'md:-left-[7px]' : 'md:-right-[7px]'} w-3.5 h-3.5 rounded-full bg-marigold ring-4 ring-cream`} />
                 <div className={`group flex items-center gap-3 sm:gap-5 bg-white rounded-3xl p-3 sm:p-4 border border-ink/10 hover:shadow-xl hover:-translate-y-1 transition ${right ? '' : 'md:flex-row-reverse'}`}>

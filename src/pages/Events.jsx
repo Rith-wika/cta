@@ -55,12 +55,12 @@ export function EventDetail() {
       <PageHero title={e.title} parents={['All Events']} crumb={e.title} />
       <Page>
         <div className="grid lg:grid-cols-[minmax(0,460px)_1fr] gap-12 items-start">
-          <Reveal x={-40} y={0} className="lg:sticky lg:top-32">
+          <Reveal className="lg:sticky lg:top-32">
             <div className="rounded-[2rem] overflow-hidden shadow-[0_30px_60px_-20px_rgba(28,24,48,0.5)] rotate-[-1.5deg] hover:rotate-0 transition-transform duration-500">
               <img src={e.img} alt={e.title} className="w-full" />
             </div>
           </Reveal>
-          <Reveal x={40} y={0}>
+          <Reveal delay={0.1}>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2"><Info icon={Pin} k="Location">{e.location}</Info></div>
               <Info icon={Calendar} k="Date">{e.dateLong}</Info>
