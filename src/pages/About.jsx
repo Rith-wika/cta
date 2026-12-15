@@ -8,11 +8,11 @@ export function Vision() {
   return (
     <>
       <PageHero title={<>Our Vision <em className="text-vermilion">&amp;</em> Mission</>} crumb="Our Vision & Mission" parents={['About']} />
-      <section className="bg-leaf text-cream relative overflow-hidden">
-        <Rosette className="absolute -right-20 top-10 w-96 h-96 opacity-20" />
+      <section className="bg-sand text-ink relative overflow-hidden">
+        <Rosette className="absolute -right-20 top-10 w-96 h-96 opacity-30" />
         <div className="max-w-[1100px] mx-auto px-5 py-24 max-sm:py-16 relative">
-          <span className="font-display text-[160px] leading-[0.6] text-marigold block select-none">“</span>
-          <h2 className="text-marigold text-xs font-bold uppercase tracking-[0.25em] mb-5">Our Vision</h2>
+          <span className="font-display text-[160px] leading-[0.6] text-vermilion block select-none">“</span>
+          <h2 className="text-vermilion text-xs font-bold uppercase tracking-[0.25em] mb-5">Our Vision</h2>
           <Words text={vision.vision} className="font-display text-3xl sm:text-5xl leading-[1.15] font-medium" />
         </div>
       </section>
