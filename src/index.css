@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-telugu: 'Noto Serif Telugu', serif;
+
+  --color-ink: #1c1830;
+  --color-ink-2: #2b2650;
+  --color-cream: #fbf5ea;
+  --color-sand: #f1e6d0;
+  --color-marigold: #f2a516;
+  --color-vermilion: #d6452a;
+  --color-leaf: #1e6f5c;
+  --color-muted: #6b6580;
+
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-marquee-rev: marquee-rev 50s linear infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-ping-slow: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-marigold); color: var(--color-ink); }
+.font-display { font-optical-sizing: auto; letter-spacing: -0.02em; }
+.te { font-family: var(--font-telugu); }
+
+/* marigold garland: a repeating strip of petals */
+.garland {
+  height: 14px;
+  background:
+    radial-gradient(circle at 7px 7px, var(--color-marigold) 0 4px, transparent 4.5px) 0 0 / 28px 14px,
+    radial-gradient(circle at 21px 7px, var(--color-vermilion) 0 3px, transparent 3.5px) 0 0 / 28px 14px;
+}
+.paper {
+  background-image: radial-gradient(rgba(28,24,48,0.045) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.marquee-pause:hover > * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
