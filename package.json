@@ -1,13 +1,14 @@
 {
-  "name": "cta-site",
+  "name": "cta-ohio-site",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "preview": "vite preview",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "check": "oxlint && vite build"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -23,5 +24,9 @@
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
     "vite": "^8.4.3"
+  },
+  "description": "Columbus Telangana Association website (React, Vite, Tailwind CSS)",
+  "engines": {
+    "node": ">=20"
   }
 }

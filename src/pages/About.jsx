@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { PageHero, Page, Heading } from '../components/PageLayout'
+import { PageHero, Page } from '../components/PageLayout'
 import { Words, Reveal } from '../components/Motion'
 import { Rosette } from '../components/Decor'
 import { vision, goals } from '../data/site'

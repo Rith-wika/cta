@@ -15,7 +15,9 @@ function DesktopMenu() {
         const active = n.to ? pathname === n.to : n.children.some((c) => c.to === pathname)
         const cls = `relative z-10 flex items-center gap-1 px-2 xl:px-2.5 min-[1500px]:px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-medium whitespace-nowrap transition-colors duration-300 ${active ? 'text-cream' : 'text-ink'}`
         return (
-          <li key={n.label} className="relative" onMouseEnter={() => { setHov(n.label); setOpen(n.children ? n.label : null) }}>
+          <li key={n.label} className="relative" onMouseEnter={() => { setHov(n.label); setOpen(n.children ? n.label : null) }}
+            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(null) }}
+            onKeyDown={(e) => { if (e.key === 'Escape') { setOpen(null); e.currentTarget.querySelector('button')?.focus() } }}>
             {active && <motion.span layoutId="navactive" className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
             {hov === n.label && !active && <motion.span layoutId="navhover" className="absolute inset-0 rounded-full bg-sand" transition={{ type: 'spring', stiffness: 500, damping: 36 }} />}
             {n.to
@@ -52,7 +54,7 @@ function MobileMenu({ open, onClose }) {
     <AnimatePresence>
       {open && (
         <motion.div initial={{ opacity: 0, y: -10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -10 }}
-          className="lg:hidden mt-2 bg-white rounded-3xl border border-ink/10 shadow-2xl p-3 max-h-[75vh] overflow-y-auto">
+          id="mobile-menu" className="lg:hidden mt-2 bg-white rounded-3xl border border-ink/10 shadow-2xl p-3 max-h-[75vh] overflow-y-auto">
           {nav.map((n) => (
             <div key={n.label}>
               {n.to ? (
@@ -82,9 +84,16 @@ function MobileMenu({ open, onClose }) {
 
 export default function Header({ onSubscribe }) {
   const [scrolled, setScrolled] = useState(false)
-  const [mobile, setMobile] = useState(false)
   const { pathname } = useLocation()
-  useEffect(() => { setMobile(false) }, [pathname])
+  const [openAt, setOpenAt] = useState(null) // pathname the menu was opened on; it closes itself on navigation
+  const mobile = openAt === pathname
+  const setMobile = (v) => setOpenAt(v ? pathname : null)
+  useEffect(() => {
+    if (!mobile) return
+    const k = (e) => e.key === 'Escape' && setOpenAt(null)
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [mobile])
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 30)
     on(); window.addEventListener('scroll', on, { passive: true })
@@ -109,13 +118,13 @@ export default function Header({ onSubscribe }) {
       {/* the ONE navbar – floating glass pill: logo · menu · skyline */}
       <header className="sticky top-3 z-50 px-3 pt-3">
         <div className={`max-w-[1360px] mx-auto rounded-[2rem] lg:rounded-full border backdrop-blur-xl transition-all duration-300 ${scrolled ? 'bg-white/90 border-ink/10 shadow-[0_12px_40px_-12px_rgba(28,24,48,0.35)]' : 'bg-white/90 border-white/60 shadow-[0_4px_24px_-10px_rgba(28,24,48,0.2)]'}`}>
-          <div className={`flex items-center justify-between gap-3 px-4 lg:px-6 transition-all duration-300 ${scrolled ? 'h-[62px]' : 'h-[76px]'}`}>
-            <Link to="/" aria-label="Columbus Telangana Association – home" className="shrink-0">
-              <img src="/img/Round-CTA-Logo5.png" alt="Columbus Telangana Association" className={`mix-blend-multiply w-auto transition-all duration-300 ${scrolled ? 'h-[40px]' : 'h-[50px] xl:h-[54px] min-[1500px]:h-[60px]'}`} />
+          <div className={`flex items-center justify-between gap-3 px-3 sm:px-4 lg:px-6 transition-all duration-300 ${scrolled ? 'h-[62px]' : 'h-[76px]'}`}>
+            <Link to="/" aria-label="Columbus Telangana Association – home" className="min-w-0 shrink">
+              <img src="/img/Round-CTA-Logo5.png" alt="Columbus Telangana Association" className={`mix-blend-multiply w-auto max-w-full transition-all duration-300 ${scrolled ? 'h-[32px] min-[400px]:h-[38px] sm:h-[40px]' : 'h-[34px] min-[400px]:h-[42px] sm:h-[50px] xl:h-[54px] min-[1500px]:h-[60px]'}`} />
             </Link>
             <nav aria-label="Main" className="min-w-0"><DesktopMenu /></nav>
             <img src="/img/logo-right.png" alt="" aria-hidden className={`hidden xl:block mix-blend-multiply self-end mr-3 w-auto shrink-0 transition-all duration-300 ${scrolled ? 'h-[46px] min-[1500px]:h-[50px]' : 'h-[54px] min-[1500px]:h-[66px]'}`} />
-            <button onClick={() => setMobile(!mobile)} aria-label="Toggle navigation" aria-expanded={mobile} className="lg:hidden w-11 h-11 rounded-full bg-ink flex flex-col items-center justify-center gap-1.5">
+            <button onClick={() => setMobile(!mobile)} aria-label="Toggle navigation" aria-expanded={mobile} aria-controls="mobile-menu" className="lg:hidden shrink-0 w-11 h-11 rounded-full bg-ink flex flex-col items-center justify-center gap-1.5">
               <motion.span animate={{ rotate: mobile ? 45 : 0, y: mobile ? 4 : 0 }} className="w-5 h-0.5 bg-cream block" />
               <motion.span animate={{ rotate: mobile ? -45 : 0, y: mobile ? -4 : 0 }} className="w-5 h-0.5 bg-cream block" />
             </button>

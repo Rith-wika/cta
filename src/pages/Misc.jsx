@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { PageHero, Page, Heading, Btn } from '../components/PageLayout'
+import { PageHero, Page, Btn } from '../components/PageLayout'
 import { Reveal, Stagger, Item } from '../components/Motion'
 import { Rosette } from '../components/Decor'
 import { Pin, Mail, Phone } from '../components/Icons'
@@ -93,6 +93,12 @@ export function Donate() {
 
 export function Gallery() {
   const [open, setOpen] = useState(null)
+  useEffect(() => {
+    if (!open) return
+    const k = (e) => e.key === 'Escape' && setOpen(null)
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [open])
   return (
     <>
       <PageHero title="Gallery" lede="Moments from CTA events." />
@@ -100,7 +106,7 @@ export function Gallery() {
         <div className="columns-1 min-[520px]:columns-2 lg:columns-3 gap-4 [&>*]:mb-4">
           {galleryImages.map((src, i) => (
             <motion.button key={src} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: (i % 3) * 0.1 }}
-              onClick={() => setOpen(src)} className="group block w-full overflow-hidden rounded-3xl break-inside-avoid relative">
+              onClick={() => setOpen(src)} aria-label="Open photo" className="group block w-full overflow-hidden rounded-3xl break-inside-avoid relative">
               <img src={src} alt="" loading="lazy" className="w-full group-hover:scale-105 transition-transform duration-700" />
               <span className="absolute inset-0 bg-ink/0 group-hover:bg-ink/30 transition-colors" />
             </motion.button>
@@ -113,7 +119,8 @@ export function Gallery() {
       </Page>
       <AnimatePresence>
         {open && (
-          <motion.div className="fixed inset-0 z-[1100] bg-ink/90 flex items-center justify-center p-4 cursor-zoom-out" onClick={() => setOpen(null)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div className="fixed inset-0 z-[1100] bg-ink/90 flex items-center justify-center p-4 cursor-zoom-out" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={() => setOpen(null)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <button aria-label="Close photo" className="absolute top-4 right-5 text-cream text-4xl leading-none">&times;</button>
             <motion.img src={open} alt="" className="max-h-[90vh] max-w-full object-contain rounded-2xl" initial={{ scale: 0.85 }} animate={{ scale: 1 }} exit={{ scale: 0.85 }} />
           </motion.div>
         )}

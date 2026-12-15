@@ -47,5 +47,3 @@ export const Btn = ({ as: C = 'button', variant = 'primary', arrow = true, class
   </C>
 )
 
-/** Back-compat alias for older pages. */
-export const SecTitle = ({ children, center }) => <Heading center={center}>{children}</Heading>

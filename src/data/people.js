@@ -346,7 +346,7 @@ export const trustees = [
    {
     "name": "Sajith Deshineni",
     "role": "Trustee",
-    "img": "/people/25022019173211Sajith.png"
+    "img": "/people/past-president_sajith.png"
    },
    {
     "name": "Shravan Chiduruppa",

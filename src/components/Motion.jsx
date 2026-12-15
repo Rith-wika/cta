@@ -22,17 +22,12 @@ export function Stagger({ children, className = '', gap = 0.08 }) {
     </motion.div>
   )
 }
+
 export const Item = ({ children, className = '' }) => (
   <motion.div className={className} variants={{ hidden: { opacity: 0, y: 28, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.55, ease } } }}>
     {children}
   </motion.div>
 )
-
-export const pageVariants = {
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.45, ease } },
-  exit: { opacity: 0, y: -10, transition: { duration: 0.2 } },
-}
 
 /** Word-by-word reveal for big statements. */
 export function Words({ text, className = '', delay = 0 }) {

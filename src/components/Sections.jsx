@@ -6,7 +6,7 @@ import { Reveal, Stagger, Item } from './Motion'
 import { Heading, Kicker, Rosette, Badge, Garland } from './Decor'
 import { Btn } from './PageLayout'
 import Marquee from './Marquee'
-import { Pin, Play, Arrow } from './Icons'
+import { Pin, Play } from './Icons'
 import { mainSlides, diamond, platinum, gold, presidents, events } from '../data/site'
 import { allSponsors } from '../data/allSponsors'
 
